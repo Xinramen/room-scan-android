@@ -2,6 +2,21 @@
 
 Build performed December 13, 2026 (America/Los_Angeles).
 
+## Version 0.2.0 — GitHub updates
+
+- Android compilation, APK assembly and lint passed with the updater included.
+- Nine JVM tests passed (four existing model/export tests and five update-policy
+  tests). Update tests cover version gating, trusted URLs, metadata size/package
+  checks, incomplete/corrupt downloads and matching signing identities.
+- The updater downloads from the public repository, verifies APK size/hash and
+  installed signing identity, then delegates installation to Android.
+- The local original signing key is retained. A public certificate fingerprint
+  is pinned in source; the private key remains ignored and is excluded from ZIPs.
+- Real-device permission, installer and update-data-preservation checks remain
+  untested because no Android phone is connected. No silent-install claim is made.
+
+## Initial version 0.1.0
+
 - `assembleDebug`: passed with Java 17, Gradle 8.11.1 and Android SDK 35.
 - `lintDebug`: passed with zero errors. Remaining warnings include the pinned
   older ARCore dependency, portrait orientation, editor draw allocations, and

@@ -1,44 +1,26 @@
 # Room Scan Android
 
-Android prototype that scans detected room surfaces and opens an editable 3D
-space. No measurements or markers are requested. Blender is optional on a
-computer; it is not required on the phone.
+Scan room surfaces with an Android phone and edit the resulting 3D space. No measurements or markers. Blender is optional on a computer.
 
-## Downloads
+## Install once, then update inside the app
 
-- [Android APK — version 0.1.0, debug build](room-scan-0.1.0-debug.apk)
-- [Complete Android source project](room-scan-source.zip)
-- [Flow chart](BUILD-FLOW.md)
-- [Validation results](VALIDATION.md)
+1. [Download version 0.2.0](./room-scan-0.2.0-debug.apk?raw=true) on your Android phone and install it over the previous version. Do not uninstall: the signing key and app ID are unchanged, so Android can preserve saved rooms.
+2. Open Room Scan. Future versions are checked automatically when you open the Home screen (at most once an hour after a successful check).
+3. Tap **Update app** when offered, or **Check for updates** on Home. The app fetches the APK itself; there is no need to visit GitHub.
+4. On the first in-app update, Android asks you to allow Room Scan to install updates. Each installation still needs Android's confirmation.
 
-The source archive contains the Android app, pinned Gradle wrapper, tests,
-PowerShell build script, build instructions, and Blender importer. Extract it
-and open the `android` folder in Android Studio.
+An update is still an APK download, handled inside Room Scan. It is not a silent install or a code change without a new build. A fix must be built, signed, and published with a higher versionCode.
 
-## Install and use
+## Project and documentation
 
-Requires Android 8.0+ on an ARCore-compatible phone with Google Play Services
-for AR. Download the APK and permit installation from the app used to download
-it if Android prompts. This is a debug-signed development build.
+- [Complete Android source](./room-scan-source.zip)
+- [Capture and update flow chart](./BUILD-FLOW.md)
+- [Validation and remaining device checks](./VALIDATION.md)
 
-Scan the floor and walls while moving slowly around the room. Follow coverage
-prompts, then finish or explicitly review a partial scan. In the editor, drag
-to orbit, pinch to zoom, and tap surfaces to recolour, move or hide them. Saved
-spaces remain on the phone. Export creates a ZIP containing OBJ, materials and
-project JSON for desktop editing.
+Requires Android 8+ and an ARCore-compatible phone. Geometry is detected flat surface candidates; this version does not produce a textured or fully enclosed room. Device scanning and installer acceptance still require real-phone testing.
 
-## Current limitations
+## Publish future fixes
 
-The app captures flat surface candidates, not a complete textured or watertight
-room. Furniture tops can be detected as floor candidates. Doors and windows
-are not automatically identified or cut out. Real-phone camera capture and
-scan accuracy still need device testing.
+The source ZIP includes the build instructions, updater, and release preparation script under android/tools. Keep the existing local signing keystore private and backed up. A different signing key will be rejected. Build/test a higher version, stage its versioned APK, updated source ZIP and update.json, then commit them together to main.
 
-Build, APK signature verification, four model/export unit tests, and Android
-lint passed; lint has warnings but no errors. No room-upload service is used.
-
-APK SHA-256:
-
-```text
-6d5cbfb904d135651caffc0b899006222a9f677d04e6c12580e6cc916c152d92
-```
+Current APK SHA-256: `46bb26340944df963a8dc862e91926c844813a51a54956c62d0d1702110ae62c`.

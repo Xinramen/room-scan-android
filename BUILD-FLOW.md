@@ -6,6 +6,14 @@ of the capture or editing flow.
 ```mermaid
 flowchart TD
     A[Home: scan or reopen local project] --> B{Camera permission and ARCore ready?}
+    A --> U[Check public GitHub update metadata]
+    U --> V{Newer version available?}
+    V -- No --> A
+    V -- Yes --> W[Offer Update app]
+    W --> X[Download and verify hash, package, version and signing key]
+    X --> Y[Request Android install permission if needed]
+    Y --> Z[Android confirms installation; saved rooms retained]
+    Z --> A
     B -- No --> C[Explain requirement and retry or return home]
     C --> B
     B -- Yes --> D[Start tracked camera capture]
@@ -29,6 +37,9 @@ Implementation mapping: `MainActivity` owns navigation, permissions, ARCore
 installation and persistence. `ScanView` owns camera rendering and tracked
 surface acquisition. `RoomModel` owns portable geometry, editing and exports.
 `EditorView` owns orbit, zoom, picking and 3D drawing.
+`GitHubUpdater` owns release checks and the Android installer handoff;
+`UpdatePolicy` validates metadata, and `UpdateProvider` grants read-only access
+to the verified APK. Updates do not prompt during capture or editing.
 
 The coverage check is a heuristic, not a completeness guarantee: an upward
 horizontal plane, three vertical planes and camera travel of at least 1 metre.
