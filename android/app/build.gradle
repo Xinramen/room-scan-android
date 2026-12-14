@@ -1,0 +1,20 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'com.roomclear.scan'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'com.roomclear.scan'
+        minSdk 26
+        targetSdk 35
+        versionCode 3
+        versionName '0.2.1'
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    signingConfigs { debug { storeFile rootProject.file('.gradle/debug.keystore') } }
+    buildTypes { release { minifyEnabled false } }
+}
+dependencies {
+    implementation 'com.google.ar:core:1.48.0'
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.json:json:20240303'
+}

@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "packageName": "com.roomclear.scan",
-  "versionCode": 2,
-  "versionName": "0.2.0",
-  "apkUrl": "https://raw.githubusercontent.com/Xinramen/room-scan-android/main/room-scan-0.2.0-debug.apk",
-  "sha256": "46bb26340944df963a8dc862e91926c844813a51a54956c62d0d1702110ae62c",
-  "sizeBytes": 947207,
-  "notes": "Update directly inside Room Scan. Includes automatic update checks, an Update app action, and verified downloads. Your saved rooms are preserved."
+  "versionCode": 3,
+  "versionName": "0.2.1",
+  "apkUrl": "https://raw.githubusercontent.com/Xinramen/room-scan-android/main/room-scan-0.2.1-debug.apk",
+  "sha256": "ddf4348564764703017a908de1e83800814790c9c37ecca40d937bbd644999d5",
+  "sizeBytes": 947203,
+  "notes": "Set up Git publishing for future tested fixes and signed in-app updates."
 }
