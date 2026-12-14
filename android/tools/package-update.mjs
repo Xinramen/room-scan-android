@@ -27,7 +27,7 @@ const manifest = {
   notes,
 };
 await writeFile(join(output, 'update.json'), JSON.stringify(manifest, null, 2) + '\n');
-for (const file of ['BUILD-FLOW.md', 'VALIDATION.md']) await copyFile(join(android, file), join(output, file));
+for (const file of ['BUILD-FLOW.md', 'VALIDATION.md', 'FOUR-PHOTO-GUIDE.md']) await copyFile(join(android, file), join(output, file));
 
 // ZIP the authored project, omitting build outputs, local SDK configuration,
 // signing keys and caches. Use Python's standard library for a portable archive.
@@ -46,7 +46,7 @@ if (zipResult.status !== 0) throw Error(zipResult.stderr || 'Could not package A
 
 const instructions = `# Room Scan Android
 
-Scan room surfaces with an Android phone and edit the resulting 3D space. No measurements or markers. Blender is optional on a computer.
+Build an estimated four-wall room from four guided, tracked camera photos and matching corner marks. No measurements or markers. Blender is optional on a computer. The old automatic surface scan remains experimental.
 
 ## Install once, then update inside the app
 
@@ -62,9 +62,10 @@ An update is still an APK download, handled inside Room Scan. It is not a silent
 - [Browse Android source](./android)
 - [Complete Android source](./room-scan-source.zip)
 - [Capture and update flow chart](./BUILD-FLOW.md)
+- [Detailed four-photo capture instructions and reconstruction method](./FOUR-PHOTO-GUIDE.md)
 - [Validation and remaining device checks](./VALIDATION.md)
 
-Requires Android 8+ and an ARCore-compatible phone. Geometry is detected flat surface candidates; this version does not produce a textured or fully enclosed room. Device scanning and installer acceptance still require real-phone testing.
+Requires Android 8+ and an ARCore-compatible phone. On Home choose **Four-photo room** and follow its instructions. Photos 1/2 show the same opposite wall; photos 3/4 show the same starting wall. Mark floor-left, floor-right, ceiling-right and ceiling-left on each frozen image. The app triangulates the matching rays and fits a level floor, flat ceiling and four vertical walls, rejecting inconsistent captures. It does not depend on detected wall/floor planes. It still needs motion tracking and visible junctions. The result is an estimated shell with editable colours, not a textured scan or survey-grade CAD. Real-phone capture and installer acceptance still require device testing.
 
 ## Publish future fixes
 

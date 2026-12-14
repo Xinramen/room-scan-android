@@ -40,7 +40,7 @@ def import_room(source, destination):
         obj.data.materials.append(material)
         obj.hide_set(surface["hidden"])
         obj.hide_render = surface["hidden"]
-        obj["source"] = "ARCore detected surface candidate"
+        obj["source"] = data.get("source", "Room Scan estimated geometry")
     bpy.context.scene["room_scan_partial"] = data["partial"]
     bpy.ops.wm.save_as_mainfile(filepath=str(Path(destination).resolve()))
 

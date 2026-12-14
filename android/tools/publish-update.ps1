@@ -108,7 +108,7 @@ Copy-Source -Source $androidRoot -Destination $targetAndroid
 $staging = Join-Path $workspace 'outputs/android/github-upload'
 $manifest = Get-Content -LiteralPath (Join-Path $staging 'update.json') -Raw | ConvertFrom-Json
 $apkName = [IO.Path]::GetFileName(([uri]$manifest.apkUrl).AbsolutePath)
-$releaseFiles = @('README.md', 'BUILD-FLOW.md', 'VALIDATION.md', 'room-scan-source.zip', 'update.json', $apkName)
+$releaseFiles = @('README.md', 'BUILD-FLOW.md', 'VALIDATION.md', 'FOUR-PHOTO-GUIDE.md', 'room-scan-source.zip', 'update.json', $apkName)
 foreach ($name in $releaseFiles) { Copy-Item -LiteralPath (Join-Path $staging $name) -Destination (Join-Path $RepoCheckout $name) }
 Git-Checked -GitArguments (@('add', '--', 'android') + $releaseFiles)
 $staged = Git-Checked -GitArguments @('diff', '--cached', '--name-only')

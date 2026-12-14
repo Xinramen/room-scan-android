@@ -35,15 +35,23 @@ Network failures leave scanning/editing available and allow manual retry.
 
 1. Install the debug APK on a compatible phone. Open Room Scan and grant camera
    permission. Install/update Google Play Services for AR when prompted.
-2. Walk slowly around the room, aiming at the floor and each wall. Turquoise
-   overlays show detected polygons. Follow missing-coverage prompts.
-3. Finish when the coverage target is reached, or explicitly choose a partial
-   scan. The coverage target is only a heuristic; inspect the geometry.
+2. Choose **Four-photo room**. Read its position-by-position instructions and
+   [the full guide](FOUR-PHOTO-GUIDE.md). Capture photos 1/2 of the same opposite
+   wall from the ends of your starting wall, then photos 3/4 of the starting
+   wall from the opposite corners. Keep the app open between positions.
+3. On each frozen photo, mark floor-left, floor-right, ceiling-right and
+   ceiling-left. All four target-wall junctions must be visible. Retake rather
+   than guessing a hidden junction. The app triangulates matching rays and
+   rejects inconsistent geometry. No plane detector is needed for this mode.
 4. Drag to orbit, pinch to zoom, and tap a surface to select it. Change colour,
    move along its normal, or hide it. The Surfaces list selects/restores hidden
    surfaces. Undo restores the previous geometry and materials.
 5. Save locally or Export to a location selected through Android's file picker.
    The ZIP contains `project.json`, `room.obj`, `room.mtl`, and import instructions.
+
+The old **Experimental automatic surface scan** remains available as an
+alternative; its overlays and coverage prompts depend on detected planes and
+do not establish a full room.
 
 Scans are saved automatically on entering the editor and when leaving it. Home
 lists saved projects. OBJ omits hidden surfaces; JSON retains them. Exported
@@ -63,14 +71,15 @@ no render server or Blender runtime is bundled into the APK.
 
 ## Scope and accuracy
 
-This version captures ARCore's detected planar boundaries and lets users edit
-them. Scale comes from AR tracking and is an estimate. It does not yet create
-a watertight semantic room model, remove furniture automatically, classify
-fixtures, cut doors/windows, reconstruct occluded surfaces, or capture photographic
-textures. A table can be detected as a floor candidate. Hidden geometry is not
-invented. The editor uses flat colours and a perspective polygon renderer.
+The four-photo mode fits a closed structural shell for a four-wall room with
+a flat floor/ceiling. Scale comes from AR tracking and is an estimate. It uses
+manually identified junctions, not automatic corner recognition. It does not
+remove furniture, classify fixtures, cut doors/windows, or apply photographic
+textures. Photos and calibration are retained locally and included in export.
+The editor uses flat colours and a perspective polygon renderer. This is not
+survey-grade CAD and needs real-device validation.
 
-The finish gate requires an upward horizontal candidate, three vertical
+In the legacy automatic mode, the finish gate requires an upward horizontal candidate, three vertical
 candidates and at least 1 metre displacement from the initial camera position.
 This is a capture cue, not proof of a full room or reliable dimensions. Tracking
 loss disables finishing until tracking recovers. Partial export stays available.

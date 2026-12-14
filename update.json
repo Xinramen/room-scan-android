@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "packageName": "com.roomclear.scan",
-  "versionCode": 3,
-  "versionName": "0.2.1",
-  "apkUrl": "https://raw.githubusercontent.com/Xinramen/room-scan-android/main/room-scan-0.2.1-debug.apk",
-  "sha256": "ddf4348564764703017a908de1e83800814790c9c37ecca40d937bbd644999d5",
-  "sizeBytes": 947203,
-  "notes": "Set up Git publishing for future tested fixes and signed in-app updates."
+  "versionCode": 4,
+  "versionName": "0.3.0",
+  "apkUrl": "https://raw.githubusercontent.com/Xinramen/room-scan-android/main/room-scan-0.3.0-debug.apk",
+  "sha256": "78799c79b11bb512e384a43c780b8f07bb7449b3eb00be4adb34a50bea356e8d",
+  "sizeBytes": 963591,
+  "notes": "Guided four-photo capture: mark matching floor and ceiling corners to triangulate a closed editable room shell without automatic surface detection. Includes per-photo instructions, retakes and photo/calibration export."
 }

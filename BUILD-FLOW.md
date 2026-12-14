@@ -3,6 +3,11 @@
 The flow below was created before implementation. No measurement entry is part
 of the capture or editing flow.
 
+Version 0.3.0 makes the [four-photo flow](FOUR-PHOTO-GUIDE.md) the primary
+capture mode. Its four tracked views and user-marked junctions triangulate a
+six-surface shell without plane detection. The original automatic surface
+scanner below remains explicitly experimental.
+
 ```mermaid
 flowchart TD
     A[Home: scan or reopen local project] --> B{Camera permission and ARCore ready?}

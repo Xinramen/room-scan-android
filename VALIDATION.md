@@ -2,6 +2,21 @@
 
 Build performed December 13, 2026 (America/Los_Angeles).
 
+## Version 0.3.0 — four-photo reconstruction
+
+- Build, APK assembly and Android lint passed with the guided capture mode.
+- Fourteen JVM tests passed: five new four-photo tests plus the nine previous
+  model/export and update tests. Synthetic calibrated views reconstruct a
+  4-by-5-by-2.6 metre shell; repeated positions, mismatched corner labels,
+  parallel/disagreeing rays are rejected. Tests also verify capture metadata
+  survives independent snapshots and all four image files enter the export.
+- The new mode disables plane detection and uses tracked camera matrices plus
+  user-marked junctions. Display-oriented framebuffer capture and calibration
+  are implemented but have not been validated on a physical Android camera.
+- No real-photo accuracy, photorealistic texture, automatic corner recognition
+  or survey-grade dimension claim is made. A real-phone capture test is still
+  required. Test the four guide positions and reject hidden/out-of-frame corners.
+
 ## Version 0.2.0 — GitHub updates
 
 - Android compilation, APK assembly and lint passed with the updater included.
